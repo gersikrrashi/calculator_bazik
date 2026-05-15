@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Për Ty, Dashuria Ime ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Great+Vibes&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --rose-gold: #b76e79;
+            --deep-rose: #8b4f5c;
+            --cream: #faf8f5;
+            --soft-pink: #f4e8ec;
+            --dark-text: #3a2a2e;
+            --accent-gold: #d4af77;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            background: linear-gradient(135deg, var(--cream) 0%, var(--soft-pink) 100%);
+            color: var(--dark-text);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Floating hearts background */
+        .hearts-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            color: rgba(183, 110, 121, 0.3);
+            animation: float-up 15s infinite ease-in;
+        }
+
+        @keyframes float-up {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.6;
+            }
+            90% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            padding: 60px 20px;
+            animation: fadeInDown 1.5s ease-out;
+        }
+
+        h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 4.5rem;
+            color: var(--rose-gold);
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .subtitle {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            color: var(--deep-rose);
+            font-style: italic;
+            letter-spacing: 2px;
+        }
+
+        /* Countdown Section */
+        .countdown-section {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            padding: 50px;
+            margin: 60px 0;
+            box-shadow: 0 20px 60px rgba(183, 110, 121, 0.2);
+            border: 2px solid rgba(183, 110, 121, 0.2);
+            animation: fadeInUp 1.5s ease-out 0.3s both;
+        }
+
+        .countdown-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--deep-rose);
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .time-box {
+            text-align: center;
+            background: linear-gradient(135deg, var(--rose-gold), var(--deep-rose));
+            padding: 25px 30px;
+            border-radius: 20px;
+            min-width: 120px;
+            box-shadow: 0 10px 30px rgba(139, 79, 92, 0.3);
+            transform: translateY(0);
+            transition: transform 0.3s ease;
+        }
+
+        .time-box:hover {
+            transform: translateY(-10px);
+        }
+
+        .time-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            font-weight: 700;
+            color: white;
+            display: block;
+            line-height: 1;
+        }
+
+        .time-label {
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.9);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-top: 10px;
+        }
+
+        /* Photo Gallery */
+        .gallery-section {
+            margin: 80px 0;
+            animation: fadeInUp 1.5s ease-out 0.6s both;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: var(--deep-rose);
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '❤️';
+            display: block;
+            margin: 10px auto;
+            font-size: 1.5rem;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            padding: 20px;
+        }
+
+        .photo-card {
+            position: relative;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            cursor: pointer;
+        }
+
+        .photo-card:hover {
+            transform: translateY(-15px) rotate(2deg);
+            box-shadow: 0 25px 60px rgba(183, 110, 121, 0.3);
+        }
+
+        .photo-placeholder {
+            width: 100%;
+            height: 300px;
+            background: linear-gradient(135deg, var(--soft-pink), var(--rose-gold));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+        }
+
+        .photo-card img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .photo-caption {
+            padding: 20px;
+            text-align: center;
+            font-size: 1.1rem;
+            color: var(--deep-rose);
+            font-style: italic;
+        }
+
+        /* Memories Section */
+        .memories-section {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            padding: 60px 40px;
+            margin: 80px 0;
+            box-shadow: 0 20px 60px rgba(183, 110, 121, 0.2);
+            animation: fadeInUp 1.5s ease-out 0.9s both;
+        }
+
+        .memory-item {
+            padding: 30px;
+            margin: 30px 0;
+            border-left: 4px solid var(--rose-gold);
+            background: rgba(244, 232, 236, 0.5);
+            border-radius: 0 15px 15px 0;
+            transition: all 0.3s ease;
+        }
+
+        .memory-item:hover {
+            background: rgba(244, 232, 236, 0.8);
+            padding-left: 40px;
+        }
+
+        .memory-date {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            color: var(--rose-gold);
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .memory-text {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: var(--dark-text);
+        }
+
+        /* Animated Message */
+        .message-section {
+            text-align: center;
+            padding: 80px 20px;
+            animation: fadeInUp 1.5s ease-out 1.2s both;
+        }
+
+        .animated-message {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: var(--deep-rose);
+            line-height: 1.8;
+            max-width: 900px;
+            margin: 0 auto;
+            opacity: 0;
+            animation: fadeInText 3s ease-out 2s forwards;
+        }
+
+        .animated-message span {
+            display: inline-block;
+            opacity: 0;
+            animation: slideInChar 0.5s ease-out forwards;
+        }
+
+        /* Music Control */
+        .music-control {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, var(--rose-gold), var(--deep-rose));
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(139, 79, 92, 0.4);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .music-control:hover {
+            transform: scale(1.1);
+            box-shadow: 0 15px 40px rgba(139, 79, 92, 0.6);
+        }
+
+        .music-icon {
+            font-size: 1.8rem;
+            color: white;
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInText {
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideInChar {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 3rem;
+            }
+
+            .subtitle {
+                font-size: 1rem;
+            }
+
+            .countdown {
+                gap: 15px;
+            }
+
+            .time-box {
+                min-width: 90px;
+                padding: 20px 15px;
+            }
+
+            .time-number {
+                font-size: 2rem;
+            }
+
+            .animated-message {
+                font-size: 1.8rem;
+            }
+
+            .countdown-section, .memories-section {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+<!-- Floating Hearts Background -->
+<div class="hearts-container" id="heartsContainer"></div>
+
+<!-- Music Player (Hidden) -->
+<audio id="bgMusic" loop>
+    <source src="Los Rebujitos - Un Bonito Final.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+    <!-- Header -->
+    <header>
+        <h1>Dashuria Ime</h1>
+        <p class="subtitle">Çdo moment me ty është i veçantë</p>
+    </header>
+
+    <!-- Countdown Section -->
+    <div class="countdown-section">
+        <h2 class="countdown-title">Sa kohë kemi bashkë ❤️</h2>
+        <div class="countdown" id="countdown">
+            <div class="time-box">
+                <span class="time-number" id="months">0</span>
+                <span class="time-label">Muaj</span>
+            </div>
+            <div class="time-box">
+                <span class="time-number" id="days">0</span>
+                <span class="time-label">Ditë</span>
+            </div>
+            <div class="time-box">
+                <span class="time-number" id="hours">0</span>
+                <span class="time-label">Orë</span>
+            </div>
+            <div class="time-box">
+                <span class="time-number" id="minutes">0</span>
+                <span class="time-label">Minuta</span>
+            </div>
+            <div class="time-box">
+                <span class="time-number" id="seconds">0</span>
+                <span class="time-label">Sekonda</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Photo Gallery -->
+    <div class="gallery-section">
+        <h2 class="section-title">Momentet Tona Më të Bukura</h2>
+        <div class="gallery">
+            <div class="photo-card">
+                <img src="foto1.jpeg" alt="Date i parë">
+                <p class="photo-caption">Date i parë - magji e vërtetë</p>
+            </div>
+            <div class="photo-card">
+                <img src="foto2.jpeg" alt="Ditë e lumtur">
+                <p class="photo-caption">Dita që buzëqesh më së shumti</p>
+            </div>
+            <div class="photo-card">
+                <img src="foto3.jpeg" alt="Pushimi ynë">
+                <p class="photo-caption">Ekskursioni ynë i parë bashkë</p>
+                
+            </div>
+        </div>
+    </div>
+    <h2>            Momentet me te bukura te jetes sime qe nuk do i harroj kurr</h2>
+
+    <!-- Memories Section -->
+    <div class="memories-section">
+        <h2 class="section-title">Kujtimet Tona Më të Dashura</h2>
+
+        <div class="memory-item">
+            <div class="memory-date">17 Dhjetor 2025</div>
+            <p class="memory-text">Dita kur filloi gjithçka... Kur të pashë për herë të parë, e dija që diçka e veçantë ishte duke ndodhur. Sytë e tu, buzëqeshja jote - gjithçka më mbeti në mend.</p>
+        </div>
+
+        <div class="memory-item">
+            <div class="memory-date">Muaji i Parë</div>
+            <p class="memory-text">Çdo ditë me ty është një aventurë e re. Të njoh gjithnjë e më shumë dhe çdo gjë që mësoj më bën të të dua edhe më tepër.</p>
+        </div>
+
+        <div class="memory-item">
+            <div class="memory-date">Momentet e Vogla</div>
+            <p class="memory-text">Shëtitjet tona, bisedimet tona, të qeshurat tona - janë ato që e bëjnë çdo ditë më të bukur. Me ty, edhe momentet më të thjeshta bëhen të paharrueshme.</p>
+        </div>
+
+        <div class="memory-item">
+            <div class="memory-date">Sot dhe Përgjithmonë</div>
+            <p class="memory-text">Çdo ditë që kalon, dashuria ime për ty rritet. Ti je arsyeja ime për të buzëqeshur, shpresa ime, lumturia ime. Faleminderit që je në jetën time.</p>
+        </div>
+    </div>
+
+    <!-- Animated Message -->
+    <div class="message-section">
+        <div class="animated-message" id="animatedMessage">  
+         Ora 00:00,
+         Xheraldina ime e dashur❤️,
+         Ndërsa ora kalon nga 23:59 në 00:00, fillon një ditë e re që te përket vetëm ty. Dhe unë dua të jem i pari që të uroj, i pari që të thotë se sa shumë të dua.
+         Sot bëhen 4 muaj dhe 29 ditë qe nga koha kur ne kemi filluar te flasim per here te pare, nuk e mendoja qe kjo dite do vinte per mua - dita që ti erdhe në jetën time dhe e zbukurove cdo dite e me shume.
+         Cdo moment me ty është një dhuratë, çdo buzëqeshje jote është një thesar.
+         Ti ke qene mbeshtetja ime dhe arsyeja ime për të qeshur. Faleminderit që je gjithmonë aty për mua, në çdo moment të mirë dhe të keq.
+         Prandaj dashuria ime për ty është e pafund, dashuria ime per ty shtohet çdo ditë, çdo orë, çdo minutë. 
+         E di qe te kam merzitur ndonjehere dhe me fal shume per cdo merziti qe te kam dhene, por besomë se çdo herë kam pasur vetëm dashuri në zemër për ty.
+         Sot ne kete dite te veçante, dua të të them se sa shumë të dua dhe sa shumë më ke bërë të lumtur.
+         Ti je gjëja më e bukur që më ka ndodhur mua❤️.
+         Të dua më shumë se fjalët mund ta shprehin❤️. 
+         Sot eshte dita jote, dhe unë dua të të uroj një ditëlindje të mrekullueshme, plot dashuri, gëzim dhe çdo gjë që dëshiron.
+         Andaj dua dhe te uroj qe sot t'ia kalosh sa më mirë, të qeshësh shumë dhe të ndihesh e dashur dhe e veçantë, sepse ti e meriton atë.
+         Gezuar ditëlindjen, Xheraldina ime e dashur🎂❤️!
+         Me dashuri të pafund,
+         I yti gjithmonë!
+         [Gersi]
+        </div>
+    </div>
+</div>
+
+<!-- Music Control Button -->
+<div class="music-control" id="musicControl">
+    <span class="music-icon">🎵</span>
+</div>
+
+<script>
+    // Countdown Timer
+    function updateCountdown() {
+        const startDate = new Date('2025-12-17T00:00:00');
+        const now = new Date();
+
+        const diff = now - startDate;
+
+        const seconds = Math.floor(diff / 1000);
+        const minutes = Math.floor(seconds / 60);
+        const hours = Math.floor(minutes / 60);
+        const days = Math.floor(hours / 24);
+        const months = Math.floor(days / 30);
+
+        document.getElementById('months').textContent = months;
+        document.getElementById('days').textContent = days % 30;
+        document.getElementById('hours').textContent = hours % 24;
+        document.getElementById('minutes').textContent = minutes % 60;
+        document.getElementById('seconds').textContent = seconds % 60;
+    }
+
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+
+    // Floating Hearts
+    function createHeart() {
+        const heartsContainer = document.getElementById('heartsContainer');
+        const heart = document.createElement('div');
+        heart.classList.add('heart');
+        heart.innerHTML = '❤️';
+        heart.style.left = Math.random() * 100 + '%';
+        heart.style.animationDuration = (Math.random() * 10 + 10) + 's';
+        heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+        heartsContainer.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 15000);
+    }
+
+    setInterval(createHeart, 2000);
+    for(let i = 0; i < 5; i++) {
+        setTimeout(createHeart, i * 400);
+    }
+
+    // Music Control
+    const bgMusic = document.getElementById('bgMusic');
+    const musicControl = document.getElementById('musicControl');
+    let isPlaying = false;
+
+    musicControl.addEventListener('click', () => {
+        if (isPlaying) {
+            bgMusic.pause();
+            musicControl.querySelector('.music-icon').textContent = '🎵';
+        } else {
+            bgMusic.play();
+            musicControl.querySelector('.music-icon').textContent = '🔊';
+        }
+        isPlaying = !isPlaying;
+    });
+
+    // Animate Message Characters
+    const message = document.getElementById('animatedMessage');
+    const text = message.textContent;
+    message.textContent = '';
+
+    text.split('  ').forEach((char, index) => {
+        const span = document.createElement('span');
+        span.textContent = char;
+        span.style.animationDelay = `${2 + (index * 0.15)}s`;
+        message.appendChild(span);
+    });
+
+    // Add pulse animation to time boxes
+    setInterval(() => {
+        document.querySelectorAll('.time-box').forEach((box, index) => {
+            setTimeout(() => {
+                box.style.animation = 'pulse 0.5s ease';
+                setTimeout(() => {
+                    box.style.animation = '';
+                }, 500);
+            }, index * 100);
+        });
+    }, 5000);
+</script>
+</body>
+</html>
